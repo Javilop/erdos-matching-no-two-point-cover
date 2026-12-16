@@ -1,0 +1,10 @@
+formal/.lake/
+__pycache__/
+*.pyc
+*.olean*
+.DS_Store
+/formal/Lo[0-9]*.lean
+/formal/Grid[89]*.lean
+/formal/Baa[89]*.lean
+/formal/Bb[89]*.lean
+/formal/Bab[89]*.lean

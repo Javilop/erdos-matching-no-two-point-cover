@@ -1,0 +1,36 @@
+Altered.lean:2:45: error: Type mismatch
+  Three.FK.example16
+has type
+  Three.FK.restricted 16 5 = 2256
+but is expected to have type
+  Three.FK.restricted 16 5 = 2257
+Altered.lean:3:45: error: Type mismatch
+  Three.FK.example17
+has type
+  Three.FK.restricted 17 5 = 2976
+but is expected to have type
+  Three.FK.restricted 17 5 = 2975
+Altered.lean:4:46: error: Type mismatch
+  Three.FK.example22
+has type
+  Three.FK.restricted 22 7 = 91309
+but is expected to have type
+  Three.FK.restricted 22 7 = 91310
+Altered.lean:5:47: error: Type mismatch
+  Three.FK.example25
+has type
+  Three.FK.restricted 25 8 = 584827
+but is expected to have type
+  Three.FK.restricted 25 8 = 584826
+Altered.lean:6:48: error: Type mismatch
+  Three.FK.example28
+has type
+  Three.FK.restricted 28 9 = 3758041
+but is expected to have type
+  Three.FK.restricted 28 9 = 3758042
+Altered.lean:7:50: error: Type mismatch
+  Three.FK.example31
+has type
+  Three.FK.restricted 31 10 = 24229778
+but is expected to have type
+  Three.FK.restricted 31 10 = 24229779

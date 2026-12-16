@@ -1,0 +1,16 @@
+'Three.FK.Review.admissible_Ai' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.FK.Review.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Three.FK.Review.conjecture_three_matching_two : ∀ {n r : ℕ},
+  2 ≤ r →
+    3 * r ≤ n →
+      (Hypergraph.extremalNumber n r fun F =>
+          F.HasHypergraphMatching 2 ∧ ¬F.HasHypergraphMatching 3 ∧ ∀ (C : Edge n), #C ≤ 2 → ∃ A ∈ F, Disjoint A C) =
+        max (hmBound n r) ((Icc 2 r).sup fun i => #(Ai n r i)) :=
+fun {n r} hr hn =>
+  Eq.mpr (id (congrArg (fun _a => _a = max (hmBound n r) ((Icc 2 r).sup fun i => #(Ai n r i))) (maximum_exact hr hn)))
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => _a = max (hmBound n r) ((Icc 2 r).sup fun i => #(Ai n r i)))
+          (Eq.symm (maximum_restricted hr hn))))
+      (equality hr hn))
+'Three.FK.Review.conjecture_three_matching_two' depends on axioms: [propext, Classical.choice, Quot.sound]

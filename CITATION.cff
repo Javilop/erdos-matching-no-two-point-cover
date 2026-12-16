@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the accompanying paper and the exact commit used for a verification."
+title: "Families with matching number two and no two-point cover"
+authors:
+  - family-names: Lopez
+    given-names: Javi
+version: 1.0.0
+repository-code: "https://github.com/Javilop/erdos-matching-no-two-point-cover"
+keywords:
+  - extremal combinatorics
+  - matching number
+  - covering number
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Families with matching number two and no two-point cover"
+  authors:
+    - family-names: Lopez
+      given-names: Javi
+  year: 2026
+  url: "https://github.com/Javilop/erdos-matching-no-two-point-cover/blob/main/paper.pdf"

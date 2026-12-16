@@ -1,0 +1,5 @@
+Commit not applicable, private copy
+Run local rehearsal, no GitHub job
+2237 project modules built from source, 145 axiom queries, 145 distinct reports.
+Kernel replay passed on the threshold, bridge, 22-point base, main statements and comparison.
+Checked all constructions in Conjecture 3 for s = 2. Six altered maxima rejected.

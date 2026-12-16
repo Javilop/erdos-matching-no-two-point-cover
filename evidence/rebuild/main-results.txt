@@ -1,0 +1,47 @@
+Three.FK.bases : Three.Low.Anchors
+'Three.FK.bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.conjecture_three_s_two {n r : ℕ} (hr : 2 ≤ r) (hn : 3 * r ≤ n) (F : Finset (Finset (Fin n)))
+  (uniform : ∀ A ∈ F, A.card = r) (free : ¬F.HasHypergraphMatching 3)
+  (cover : ∀ (C : Finset (Fin n)), C.card ≤ 2 → ∃ A ∈ F, Disjoint A C) :
+  F.card ≤
+    max ((3 * r - 1).choose r)
+      (max (n.choose r - ((n - 5).choose r + 5 * (n - 5).choose (r - 1)))
+        (n.choose r - (n - 2).choose r + 1 - (n - r - 2).choose (r - 1)))
+'Three.FK.conjecture_three_s_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.maximum_restricted {n r : ℕ} (hr : 2 ≤ r) (hn : 3 * r ≤ n) :
+  Three.FK.restricted n r =
+    if n = 3 * r then (n - 1).choose r
+    else
+      if n < Three.Low.start r then n.choose r - ((n - 5).choose r + 5 * (n - 5).choose (r - 1))
+      else n.choose r - (n - 2).choose r + 1 - (n - r - 2).choose (r - 1)
+'Three.FK.maximum_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.maximum_exact {n r : ℕ} (hr : 2 ≤ r) (hn : 3 * r ≤ n) :
+  (Hypergraph.extremalNumber n r fun F =>
+      F.HasHypergraphMatching 2 ∧
+        ¬F.HasHypergraphMatching 3 ∧ ∀ (C : Finset (Fin n)), C.card ≤ 2 → ∃ A ∈ F, Disjoint A C) =
+    if n = 3 * r then (n - 1).choose r
+    else
+      if n < Three.Low.start r then n.choose r - ((n - 5).choose r + 5 * (n - 5).choose (r - 1))
+      else n.choose r - (n - 2).choose r + 1 - (n - r - 2).choose (r - 1)
+'Three.FK.maximum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.extremizers {n r : ℕ} (hr : 4 ≤ r) (hn : Three.Low.start r ≤ n) (F : Three.Family n) :
+  Three.Legal F r ∧ Three.LargeCover F ∧ Finset.card F = Three.FK.restricted n r ↔ Three.Mixed F r
+'Three.FK.extremizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.labelled {n r : ℕ} (hr : 4 ≤ r) (hn : Three.Low.start r ≤ n) :
+  (Three.peak n r).card = n * ((n - 1) * (n - 2).choose r)
+'Three.FK.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.boundary {n r : ℕ} (hr : 2 ≤ r) (hn : 3 * r = n) (F : Three.Family n) (L : Three.Legal F r) :
+  Finset.card F = Three.FK.restricted n r ↔ ∃ U, U.card = n - 1 ∧ F = Finset.powersetCard r U
+'Three.FK.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.example16 : Three.FK.restricted 16 5 = 2256
+'Three.FK.example16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.example17 : Three.FK.restricted 17 5 = 2976
+'Three.FK.example17' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.example22 : Three.FK.restricted 22 7 = 91309
+'Three.FK.example22' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.example25 : Three.FK.restricted 25 8 = 584827
+'Three.FK.example25' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.example28 : Three.FK.restricted 28 9 = 3758041
+'Three.FK.example28' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.FK.example31 : Three.FK.restricted 31 10 = 24229778
+'Three.FK.example31' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,133 @@
+name: Lean proof verification
+# Long-running full build. Start manually from Actions on the published branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-proof-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  common:
+    name: Shared imports
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: common
+
+  tables:
+    name: ${{ matrix.group }} tables
+    needs: common
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [Bb8, Bab8, Baa8, Bb9, Bab9, Baa9, Lo22Bb7, Lo22Bab7, Lo22Baa7, basic]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: ${{ matrix.group }}
+
+  calculations:
+    name: ${{ matrix.group }}
+    needs: tables
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: Bb8-part1
+            tables: Bb8
+          - group: Bb8-part2
+            tables: Bb8
+          - group: Bab8-part1
+            tables: Bab8
+          - group: Bab8-part2
+            tables: Bab8
+          - group: Baa8-part1
+            tables: Baa8
+          - group: Baa8-part2
+            tables: Baa8
+          - group: Bb9-part1
+            tables: Bb9
+          - group: Bb9-part2
+            tables: Bb9
+          - group: Bb9-part3
+            tables: Bb9
+          - group: Bb9-part4
+            tables: Bb9
+          - group: Bb9-part5
+            tables: Bb9
+          - group: Bab9-part1
+            tables: Bab9
+          - group: Bab9-part2
+            tables: Bab9
+          - group: Bab9-part3
+            tables: Bab9
+          - group: Bab9-part4
+            tables: Bab9
+          - group: Bab9-part5
+            tables: Bab9
+          - group: Bab9-part6
+            tables: Bab9
+          - group: Baa9-part1
+            tables: Baa9
+          - group: Baa9-part2
+            tables: Baa9
+          - group: Baa9-part3
+            tables: Baa9
+          - group: Baa9-part4
+            tables: Baa9
+          - group: Baa9-part5
+            tables: Baa9
+          - group: Baa9-part6
+            tables: Baa9
+          - group: Baa9-part7
+            tables: Baa9
+          - group: Baa9-part8
+            tables: Baa9
+          - group: Lo22Bb7-part1
+            tables: Lo22Bb7
+          - group: Lo22Bab7-part1
+            tables: Lo22Bab7
+          - group: Lo22Bab7-part2
+            tables: Lo22Bab7
+          - group: Lo22Baa7-part1
+            tables: Lo22Baa7
+          - group: Lo22Baa7-part2
+            tables: Lo22Baa7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: ${{ matrix.group }}
+          tables: ${{ matrix.tables }}
+
+  report:
+    name: MainFK, kernel replay and axiom checks
+    needs: calculations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-lean
+        with:
+          group: report
+

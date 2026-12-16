@@ -1,0 +1,143 @@
+{
+  "origin": "https://github.com/wispiANt/lean-proofs",
+  "revision": "028de0c3269198abdcb8d6b70db9da5092fbee82",
+  "source_modules": {
+    "EMC.Association": {
+      "modified": false,
+      "original": "713633db50acc034e00b57f7efd68a821865fea408754d03ccb14c4fc0cb6d93"
+    },
+    "EMC.Basic": {
+      "modified": false,
+      "original": "3cee91e03220693d4bfef5b6f775eb16773a675ebb57daef28f359e8747f8646"
+    },
+    "EMC.Certificate": {
+      "modified": true,
+      "original": "22b7c0721596a254f6774fdd3b5b9e361dd4e4b10d94784506933fccf9e4d0ff"
+    },
+    "EMC.CertificateCheck": {
+      "modified": true,
+      "original": "9e3bea7a0e671abfa77777d6f6ac071c7988cc26739424e970e2f1f6702e7792"
+    },
+    "EMC.CertificateDefs": {
+      "modified": true,
+      "original": "14ac3aad37f311f8fbb7bb1f6ca6af24f95134e05ac0a4c4ed388e549e78b0bb"
+    },
+    "EMC.CertificateLarge": {
+      "modified": false,
+      "original": "db492777c125783a3bef7304e582909e304a250daa318ec1478f6f4f7c040b4f"
+    },
+    "EMC.CertificatePoly": {
+      "modified": true,
+      "original": "a99ab3e64aaadfcfee04d0c12862a92041200d9406b6fa7f62ebd67e8ab580a0"
+    },
+    "EMC.Complement": {
+      "modified": true,
+      "original": "0a6b92c4147b2898ce142e102c5721392439cc677e0dfae46facfbb59e8d1470"
+    },
+    "EMC.Induction": {
+      "modified": false,
+      "original": "188e2c436aff7b3fd98fb1a2898ffcbcaff43a1d7417cf6fb80738cd04a19922"
+    },
+    "EMC.Marked": {
+      "modified": true,
+      "original": "613fb3f120f465a913c5c775ce266afd3d4d63de20989428642fa5d19e4018ba"
+    },
+    "EMC.MarkedCount": {
+      "modified": true,
+      "original": "ffb956550c36e16dea4a8770dd8c199886c4bd365f79b7f8cc9de49abbe8b4f6"
+    },
+    "EMC.MarkedScalar": {
+      "modified": true,
+      "original": "d50aa4f965ee53dfce72f7f9bebfd76460330d561ba79169f1037da23ed42a7a"
+    },
+    "EMC.Moments": {
+      "modified": false,
+      "original": "d4f15addf83fb9c3b4fb03b1468bb59f634d320ae6d5deb2170753c6c41d700a"
+    },
+    "EMC.MomentsCompare": {
+      "modified": false,
+      "original": "8b07cef3fe7de11d2d31c4fc500d31849d8cfc1203d638c7b68980f9e720c70e"
+    },
+    "EMC.MomentsCount": {
+      "modified": true,
+      "original": "8a83908d4bcdd643a5e9e171804d7e1f7a34d55321bc9cfd5bf12ea5a51d7e9f"
+    },
+    "EMC.MomentsProj": {
+      "modified": false,
+      "original": "882cb7dade619e525392e4e21c2e1ebff3f98620a451df86199f34663ab1be4c"
+    },
+    "EMC.Spectral": {
+      "modified": false,
+      "original": "03abd5201356b4500fea9a02b6175ec8ee6da19aa30ef41232332b8b50b7580e"
+    },
+    "EMC.SpectralCore": {
+      "modified": false,
+      "original": "3d9378577f09222a83631ae33865d43b35d6c375d316a78ea962fb34e2c0ba37"
+    },
+    "EMC.SpectralK": {
+      "modified": true,
+      "original": "8cb145acff814c5dc6d354345d79a6af6256129b5a63018d04e40ff759aded0c"
+    },
+    "EMC.SpectralMixed": {
+      "modified": false,
+      "original": "cd629e1afb02d7d15a000ad2e99ca9f8d755123e8d98a34e0989a212a147ce85"
+    },
+    "EMC.SpectralProj": {
+      "modified": false,
+      "original": "5ff79dab11018e153ff2a0b2f3ff5fe7a9f2190bfd03fcaac243ddc7f5f63ebd"
+    },
+    "EMC.SpectralRatio": {
+      "modified": false,
+      "original": "acbc731ec4abe75c566028eee2df1b9d9f04437f4938456bb9fb1d9c4af43efb"
+    },
+    "EMC.SpectralResidual": {
+      "modified": false,
+      "original": "306479375726ac50fd27aac8969f55891f2efa225d33a1bccf171e4f1d2f546c"
+    },
+    "EMC.Square": {
+      "modified": true,
+      "original": "745f72cacb6cbfa7d74b030478de9e647a5bff2825a32090b750ff519831ae81"
+    },
+    "EMC.SquarePointwise": {
+      "modified": false,
+      "original": "2778de5e0d611c1662030563e10e308b797908ba9aedf81bf224d76c07be87e8"
+    },
+    "EMC.SquareScalar": {
+      "modified": true,
+      "original": "739ddb4369bb953a1571d4ae47a38755df76b8caa322206e45acd2df05641f33"
+    },
+    "EMC.Swap": {
+      "modified": true,
+      "original": "11c8d26a9d2e06eba2444025572f11a9d374446437a14ec97dda2beb9b19111e"
+    },
+    "EMC.SwapAvg": {
+      "modified": false,
+      "original": "ba6224beee2dec10e93bc6bad9a176a1d21622579c370383bc2a9fcc2dffca18"
+    },
+    "EMC.SwapBounds": {
+      "modified": true,
+      "original": "02adb723ce6e1e489b12b38a8953bd7152181f8bdee2f77518f39203df4ae7ed"
+    },
+    "EMC.SwapTriple": {
+      "modified": false,
+      "original": "07f285461d21e03de441d999b672d60b0275d8758dca42217ce7c92e264db4e2"
+    },
+    "EMC.Trim": {
+      "modified": true,
+      "original": "a86f8e7b86181f22556bafe5b6ea8414d9febe1291d64d835a504c655c4a272d"
+    },
+    "EMC.Upstream.Bookkeeping": {
+      "modified": false,
+      "original": "4b94c73dada05797138c4152dda3d99dfb87e7482c6eebc02c0022253fb1e645"
+    },
+    "EMC.Upstream.Families": {
+      "modified": true,
+      "original": "42cd980ab16c0c69dc793593bc31b33d2e49f350191c47facac23e038691c4c2"
+    },
+    "EMC.Upstream.Reduction": {
+      "modified": false,
+      "original": "679d31b3530306c876ca48fabf94daf0dc97a881abb067835f7813361a354039"
+    }
+  },
+  "subdirectory": "erdos-matching-three"
+}

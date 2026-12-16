@@ -1,0 +1,1044 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{blueblack}{HTML}{183348}
+\definecolor{accent}{HTML}{106454}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage{enumitem}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{accent}{\textsc{Extremal set theory}}}
+\rhead{\small\textcolor{blueblack}{Matching number two and no two-point cover}}
+\lfoot{\small\textcolor{blueblack}{Javi Lopez \enspace/\enspace 16 December 2026}}
+\rfoot{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PL}{\mathcal P}
+\newcommand{\Pa}{\mathcal A}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{3.3pt}
+\raggedbottom
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\W}{\mathcal W}
+\newcommand{\om}{\Omega}
+\newcommand{\dif}{\mathbin{\backslash}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\bs}{\boldsymbol}
+
+\hypersetup{pdftitle={Families with matching number two and no two-point cover},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-matching-no-two-point-cover}{\textsf{Javilop/erdos-matching-no-two-point-cover}}}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\llabel}[1]{{\small\sffamily\color{accent}\bfseries #1}}
+\newcommand{\sectionpage}[1]{\newpage\section{#1}}
+\begin{document}
+\thispagestyle{empty}
+\llabel{EXTREMAL SET THEORY}\hfill{\small 16 December 2026}
+\par\vspace{7pt}
+{\LARGE\bfseries\color{blueblack}Families with matching number two\\[2pt]
+and no two-point cover\par}
+\vspace{4pt}
+{\large Javi Lopez}\hfill{\small\textcolor{accent}{Lean 4.33.1}}
+\par\vspace{8pt}
+{\color{accent}\hrule height 0.9pt}
+\par\vspace{6pt}
+\textbf{Abstract.}
+We determine the maximum size of a family of $r$-sets on $n\ge3r$
+points with matching number two and covering number at least three,
+for every $r\ge2$. This gives the case $s=2$ of the Hilton--Milner-type
+conjecture of Frankl and Kupavskii. Above $3r$ points, at six parameter
+pairs the five-point construction beats the exceptional-set family. At every other
+pair their exceptional-set construction is optimal. In the latter range
+we classify and count all maximizers for $r\ge4$. The proof uses
+a bound for two outside members, a spectral estimate at $3r+1$ for
+$r\ge10$, and finite certificates for the smaller ranks.
+
+\section{Result}
+Write $[n]=\{0,\ldots,n-1\}$. An \emph{admissible} family
+$\F\subseteq\binom{[n]}r$ has no three pairwise disjoint members.
+Let $g(n,r)$ be the largest size of an admissible family for which every
+pair of points misses some member. Set
+\[
+ \begin{aligned}
+ C_r&=\binom{3r-1}r,& P(n,r)&=\binom nr-\binom{n-5}r-5\binom{n-5}{r-1},\\
+ U(n,r)&=\binom nr-\binom{n-2}r,& V(n,r)&=U(n,r)-\binom{n-r-2}{r-1}+1.
+ \end{aligned}
+\]
+Put $a_2=8$, $a_3=12$, $a_4=15$, $a_5=17$, and $a_r=3r+1$ for $r\ge6$.
+\begin{theorem}\label{main}
+For $r\ge2$ and $n\ge3r$,
+\[
+ g(n,r)=
+ \begin{cases}
+ C_r & n=3r,\\
+ P(n,r)&3r<n<a_r,\\
+ V(n,r)&n\ge a_r .
+ \end{cases}
+\]
+The same values hold if a disjoint pair of members is required.
+For $r\ge4$ and $n\ge a_r$ every maximizer is of the form
+\[
+ \HH(b,c,E)=\{A:b\in A\}\cup
+ \{A:c\in A,\ A\cap E\ne\varnothing\}\cup\{E\},
+\]
+where $A$ ranges over $r$-sets, $b,c$ are distinct points and
+$E$ is an $r$-set avoiding both. There are exactly
+$n(n-1)\binom{n-2}r$ labelled maximizers in this range.
+\end{theorem}
+{\small The repository contains the Lean proofs, integer certificates and verification scripts.\par}
+\repo
+
+\sectionpage{Constructions and relation to the matching problem}
+Write $\nu$ for matching number and $\tau$ for the least size of a set
+meeting every member. For $\nu=2$, $\tau>2$, Frankl and Kupavskii
+\cite[Conjecture~3]{fk} propose as upper bound the largest of the sizes
+of $\HH$ and the families
+$\Pa_i=\{A:\size{A\cap[3i-1]}\ge i\}$ for $2\le i\le r$.
+See also \cite[Conjecture~2]{fk2}. The theorem gives the stronger
+description
+\[
+ g(n,r)=\max\{|\Pa_r|,|\Pa_2|,|\HH|\}.
+\]
+It suffices to check these three constructions for the lower bound.
+Each $\Pa_i$ precludes a triple by counting points in $[3i-1]$.
+For $\Pa_r$ take the complete layer on $3r-1$ points. For $\Pa_2$,
+take the sets meeting a fixed five-point set at least twice.
+Both contain two disjoint members and avoid any prescribed pair
+with some member. For $\Pa_2$ choose two disjoint pairs from the five
+and complete them outside the five, where $n-5\ge 2(r-2)$.
+Counting by the intersection with the five gives $P(n,r)$.
+
+In $\HH$, the members avoiding $b$ intersect pairwise. The full star
+through $b$ contains a member disjoint from $E$. A covering pair
+would have to contain $b$, and its other point would have to belong
+to $E$. A set through $c$ and a different point of $E$ can avoid
+that pair. Of the $U(n,r)$ sets meeting $\{b,c\}$ we lose just those
+containing $c$, avoiding $b$ and missing $E$. Adding $E$ gives $V(n,r)$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$r$ & $n$ & $C_r$ & $P(n,r)$ & $V(n,r)$ & $g(n,r)$\\
+\midrule
+$2$ & $7$ & $10$ & $10$ & $9$ & $10$\\
+$3$ & $10$ & $56$ & $60$ & $55$ & $60$\\
+$3$ & $11$ & $56$ & $70$ & $67$ & $70$\\
+$4$ & $13$ & $330$ & $365$ & $351$ & $365$\\
+$4$ & $14$ & $330$ & $455$ & $451$ & $455$\\
+$5$ & $16$ & $2{,}002$ & $2{,}256$ & $2{,}241$ & $2{,}256$\\
+$2$ & $8$ & $10$ & $10$ & $10$ & $10$\\
+$3$ & $12$ & $56$ & $80$ & $80$ & $80$\\
+$7$ & $22$ & $77{,}520$ & $89{,}216$ & $91{,}309$ & $91{,}309$\\
+$8$ & $25$ & $490{,}314$ & $568{,}005$ & $584{,}827$ & $584{,}827$\\
+$9$ & $28$ & $3{,}124{,}550$ & $3{,}638{,}140$ & $3{,}758{,}041$ & $3{,}758{,}041$\\
+$10$ & $31$ & $20{,}030{,}010$ & $23{,}417{,}680$ & $24{,}229{,}778$ & $24{,}229{,}778$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first six lines $P>V$. At rank two $\Pa_2$ is itself the clique.
+At $(2,8)$
+and $(3,12)$ the two last constructions tie. Our classification
+statement concerns the range $n\ge a_r$, $r\ge4$.
+
+\paragraph{The distinction from the unrestricted question.}
+Allowing a two-point cover also permits all sets meeting that pair.
+For instance, on 28 points, any admissible family of $3{,}758{,}042$
+nine-sets must have a covering pair, although the full family through
+such a pair has $3{,}782{,}350$ members. This is a sharp threshold
+for the existence of a two-point cover.
+
+\sectionpage{The boundary and the proof strategy}
+\paragraph{The boundary $n=3r$.}
+At most two parts
+of any partition into three equal sets belong to $\F$. Averaging over
+a uniformly random partition gives
+\[
+ \size\F \le \frac23\binom nr=\binom{n-1}r .
+\]
+The clique attains equality and has no two-point cover for $r\ge2$.
+At equality every partition has exactly two members of $\F$.
+The missing sets form an intersecting family, since two disjoint
+sets extend to a partition. Their number is $\binom{n-1}{r-1}$, so
+the equality case of Erdős--Ko--Rado~\cite{ekr} makes them a star.
+
+Here is a direct proof of the last assertion, used in the formal
+argument. Write $a$ for the membership indicator of $\F$. Take two
+sets on the layer with different values and exchange one point at a time
+along a path between them. At one step
+$a(R+i)-a(R+j)=1$, where $R+i$ denotes $R\cup\{i\}$. For any
+$(r-1)$-set $T$ disjoint from $R\cup\{i,j\}$, compare the partitions
+starting with $R+i,T+j$ and $R+j,T+i$. The third part is the same in
+both, so $a(T+i)-a(T+j)=1$. This propagates to all $(r-1)$-sets
+avoiding $i,j$, since any two have a common disjoint such set. Every
+$r$-set avoiding $j$ is disjoint from some missing $T+j$, hence present.
+The size gives the clique.
+
+\paragraph{Why a second outside member matters.}
+For $n>3r$ we measure a family's size relative to the family of
+all sets meeting $\{0,1\}$. A single outside member $E$ forces
+at least $\binom{n-r-2}{r-1}$ omissions among these sets.
+The construction $\HH$ attains this bound. Adding a second outside
+member forces more omissions, but one needs to pay for \emph{all}
+outside members together. At $n=3r+1$ our proof separates two cases.
+Few outside members have too little overlap in the lists of omissions
+they force. Many outside members imply a restriction on two
+first-degree coefficients. A spectral argument then contradicts
+the assumed size. The loss of one unit in \eqref{step} at the two
+smallest ranks allows the same induction to start in all ranks.
+
+\paragraph{Prior work.}
+The unrestricted problem for matching number at most two is treated
+in \cite{bm,bm2,wis}. Large-parameter results for general matching
+number are given in \cite{iar,wen}. We use the spectral framework
+of \cite[Appendix~E]{iar} in its explicit Lean implementation
+\cite{wis}. We describe below how the change in density required
+for the covering restriction affects the proof and its numerical
+checks. The finite inequalities are certified separately.
+
+\sectionpage{Shifting while preserving the cover restriction}
+For $i<j$ replace $j$ by $i$ in a member containing $j$ and avoiding
+$i$ if the resulting set is absent. Apply this simultaneously for one
+pair $i,j$. The size is unchanged. If a disjoint triple appears, at
+most one member is new. Undo that change. If another member uses $j$,
+replace its $j$ by $i$ at the same time. This copy existed before the
+shift, since the member containing $j$ survived. Thus admissibility is
+preserved. Each effective shift decreases the total sum of labels.
+
+A family fixed by all shifts is called shifted. For an $r$-set $A$
+write $a_t=\size{A\cap[t]}$. If $A$ belongs to a shifted family, so
+does every $r$-set whose counts are at least $a_t$ at all prefixes.
+This is equivalent to coordinatewise comparison in increasing order.
+
+Put $\D=\{A:\size A=r,\ A\cap\{0,1\}\ne\varnothing\}$ and call a
+member outside $\D$ an \emph{outside member}.
+\begin{lemma}\label{compression}
+Every admissible family with no two-point cover on $n\ge3r+1$ points
+can be transformed into a shifted admissible family of at least the
+same size with an outside member. The steps are shifts, relabellings,
+and possibly an enlargement to a family with no two-point cover.
+\end{lemma}
+\begin{proof}
+Shift as long as possible without producing a two-point cover. If the
+family is now shifted, the absence of a two-point cover supplies an
+outside member. Otherwise some effective shift moving $j$ to $i$
+would produce a covering pair $B$. Before that shift, $W=B\cup\{j\}$
+was a cover. It has size three by assumption. Each of its points occurs
+alone as the intersection with $W$ of some member, by minimality.
+
+Relabel so that $W=[3]$ and shift only among the remaining points.
+This preserves the set of realised intersections with $W$. Write
+$T=[r+2]$. Every $r$-subset of $T$ meeting $W$ in a single point
+is now present, since its remaining points are the earliest possible
+ones. Adjoin all missing $r$-subsets of $T$. Each new set meets $W$
+at least twice and every old set meets it at least once. A disjoint
+triple using a new set would need at least four points in $W$.
+
+The complete layer on $T$ rules out a two-point cover and is preserved
+by every subsequent shift. Shift to completion. The layer contains the
+outside member $\{2,\ldots,r+1\}$.
+\end{proof}
+If the original family attains the restricted maximum, the enlargement
+cannot add a set, since its result has no two-point cover. To classify
+all maximizers it will therefore suffice to reverse shifts at equality.
+
+\sectionpage{The cost of an outside member}\label{outside}
+Take a shifted admissible family of $r$-sets and write
+$\Delta(n,r)=U(n,r)-\size\F$. We call a member of $\D\dif \F$
+a \emph{hole}. For an outside member $E$ put
+$T=[n]\dif (E\cup\{0,1\})$ and $t=\size T=n-r-2$.
+
+\begin{lemma}\label{holes}
+If $n\ge3r$, there are at least $\binom{t}{r-1}$ holes. If $E$
+is the only outside member and $n\ge3r+1$, equality in this bound
+forces $\F$ to have type $\HH$.
+\end{lemma}
+\begin{proof}
+For $i=0,1$ let $H_i$ consist of the $(r-1)$-sets $A\subseteq T$
+for which $A+i$ is missing. In each ordered disjoint pair $A,B$ of
+such bases, $A\in H_0$ or $B\in H_1$, since otherwise the two
+extensions together with $E$ give a disjoint triple. Each coordinate
+of a uniform ordered disjoint pair is uniform on the layer. Thus
+\[
+  1\le\frac{\size{H_0}+\size{H_1}}{\binom t{r-1}} .
+\]
+The two lists record distinct holes. At equality for the total hole
+count, there are no other holes and exactly one of the two extensions
+is missing for every ordered draw. When $t\ge2(r-1)+1$, two bases
+differing by a single point have a common disjoint base. Comparing
+the two draws shows that the indicator of membership in $H_0$ is
+constant along each exchange, hence on the entire layer. The same
+holds for $H_1$, and exactly one list is full. With a single outside
+member this gives the claimed family.
+\end{proof}
+
+\paragraph{A bound for the link.}
+Let $\F_0$ consist of the sets avoiding the last point $z=n-1$ and
+$\F_1$ of the sets through $z$ with $z$ removed. Both families are
+shifted. For $r\ge2$, if three members of $\F_1$ were disjoint, at
+least three points in $[n]$ would be unused. One could give each base
+a distinct unused point and obtain a disjoint triple in $\F$ by
+shifting $z$ as necessary. Thus $\F_1$ is admissible.
+
+Suppose $\F_0$ contains an outside member $E$ and $\F_1$ is contained
+in its double star. Set $T'=[n-1]\dif (E\cup\{0,1\})$. For disjoint
+$(r-2)$-sets $A,B$ in $T'$, the link cannot contain both $A+0$ and
+$B+1$. If it did, shift $z$ in one of the two original sets to a
+spare point outside their union and $E$. There is room since
+$n\ge3r$. Repeating the two-list count gives
+\begin{equation}
+ U(n-1,r-1)-\size{\F_1}\ge\binom{n-r-3}{r-2}.
+ \label{link}
+\end{equation}
+
+\sectionpage{A reduction to one size of ground set at each rank}\label{induction}
+Write $D(n,r)=\binom{n-r-2}{r-1}$. Say that $\F$ has
+\emph{two outsiders} if at least two members avoid $\{0,1\}$.
+For shifted $\F$ this is equivalent to containing
+\[
+ E_0=\{2,\ldots,r+1\}, \qquad
+ E_1=(E_0\dif\{r+1\})\cup\{r+2\}.
+\]
+Indeed, every other outside set is coordinatewise at least $E_1$.
+Set $\delta_r=1$ for $r=2,3$ and $\delta_r=0$ otherwise.
+The bounds on the initial layers will be proved below.
+\begin{lemma}\label{all}
+Suppose that, for every $r\ge2$ and $n=a_r$, a shifted admissible
+family with two outsiders has
+\begin{equation}
+ \Delta(n,r)\ge D(n,r)-\delta_r.\label{step}
+\end{equation}
+Then \eqref{step} holds for every $n\ge a_r$.
+\end{lemma}
+\begin{proof}
+Induct on $r$ and then on $n$. Let $n>a_r$. In the preceding
+notation the deletion $\F_0$ retains $E_0,E_1$, so by induction its
+deficit from the double star is at least $D(n-1,r)-\delta_r$.
+We need the link deficit to be at least $\binom{n-r-3}{r-2}$,
+since $U$ splits by deletion and link, and
+$D(n,r)=D(n-1,r)+\binom{n-r-3}{r-2}$.
+
+For a link with no outside member apply \eqref{link}.
+A shifted link of rank one cannot contain an outside singleton,
+as this would give three disjoint singletons. Otherwise
+$r\ge3$, $n-1\ge a_{r-1}$. At rank $r-1$ either the induction
+hypothesis applies or there is just one outsider and
+Lemma~\ref{holes} applies. In both cases the deficit is at least
+\[
+ D(n-1,r-1)-1=\binom{n-r-2}{r-2}-1
+ \ \ge\ \binom{n-r-3}{r-2}.
+\]
+The last step uses $\binom{n-r-3}{r-3}\ge1$.
+\end{proof}
+By Lemma~\ref{compression} we may assume that there is an outsider.
+With just one we have $\size\F\le V(n,r)$ by Lemma~\ref{holes}.
+With at least two, \eqref{step} implies the same bound, strictly so
+when $r\ge4$. Hence at equality for $r\ge4$, $n\ge a_r$, a shifted
+family has type $\HH$. The last step for general families is the
+inverse shift argument in Section~\ref{reverse}.
+
+\sectionpage{The fourteen finite layers}\label{tables}
+\begin{lemma}\label{finite}
+A shifted admissible family with two outsiders has size at most
+$L$ as listed below. In particular \eqref{step} holds at $a_r$
+for $2\le r\le9$.
+\end{lemma}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$r$ & $n$ & $L$ & $g(n,r)$ & Cases & Profiles, summed & Rows\\
+\midrule
+$2$ & $7$ & $10$ & $10$ & $1$ & $12$ & $3$\\
+$2$ & $8$ & $10$ & $10$ & $1$ & $17$ & $7$\\
+$3$ & $10$ & $60$ & $60$ & $1$ & $120$ & $52$\\
+$3$ & $11$ & $70$ & $70$ & $2$ & $330$ & $105$\\
+$3$ & $12$ & $80$ & $80$ & $2$ & $440$ & $148$\\
+$4$ & $13$ & $365$ & $365$ & $3$ & $1{,}203$ & $640$\\
+$4$ & $14$ & $455$ & $455$ & $3$ & $1{,}080$ & $516$\\
+$4$ & $15$ & $566$ & $567$ & $3$ & $1{,}200$ & $507$\\
+$5$ & $16$ & $2{,}256$ & $2{,}256$ & $3$ & $6{,}672$ & $3{,}869$\\
+$5$ & $17$ & $2{,}975$ & $2{,}976$ & $3$ & $5{,}151$ & $2{,}776$\\
+$6$ & $19$ & $14{,}294$ & $14{,}295$ & $3$ & $12{,}642$ & $14{,}142$\\
+$7$ & $22$ & $91{,}308$ & $91{,}309$ & $3$ & $61{,}512$ & $93{,}302$\\
+$8$ & $25$ & $584{,}826$ & $584{,}827$ & $3$ & $175{,}527$ & $104{,}492$\\
+$9$ & $28$ & $3{,}758{,}040$ & $3{,}758{,}041$ & $3$ & $868{,}956$ & $484{,}454$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $3r<n<a_r$ the listed $L$ equals $P(n,r)$. A single
+outsider gives at most $V(n,r)<P(n,r)$ there. Thus the same
+lemma gives the six intermediate values. The last two columns
+count profiles and inequalities across the cases for a fixed pair,
+including repetitions across separate certificates.
+
+\paragraph{Choice of cases.}
+Partition the ordered points into singletons and consecutive pairs,
+with $\{0\},\{1\}$ first. A profile records the count of chosen
+points in each block. Block sizes are given in each certificate.
+In each instance the profile of $E_0$ represents just $E_0$ or
+both $E_0,E_1$. Its mean membership is one.
+
+For $n\le10$ this one witness suffices. Otherwise put
+$X=\{3,\ldots,r+2\}$ and $Y=\{5,\ldots,r+4\}$, with two changes.
+Use $Y=X$ for $r=3$ and $Y=\{3,6,7,8,9,10,11,12,13\}$
+for $r=9$. Both $X,Y$ have singleton profiles in these cases.
+If $X$ is absent, use $E_0$ as full and $X$ as empty.
+If $X$ is present but $Y$ is absent, use $X$ as full and $Y$ as
+empty. This middle case drops out for $r=3$. If $Y$ is present,
+use its full profile alone. These are the files labelled
+\texttt{bb}, \texttt{bab} and \texttt{baa}, respectively.
+The single-case files are labelled \texttt{menor}.
+
+\sectionpage{Checking a local inequality}
+We describe the form of the certificate used in the formal proof.
+For each profile $u$, let $W_u$ be its number of sets and $X_u$ its
+mean membership in $\F$. We have
+\[
+   W_u=\prod_{\text{blocks }B}\binom{\size B}{u_B},\qquad
+   \size\F=\sum_u W_u X_u .
+\]
+A profile that crosses $d$ pairs in a single position has $2^d$
+sets. All probabilities below are finite averages, represented by
+integers with a common denominator in the verification.
+
+\paragraph{Prefix rules.}
+Let $x_A$ be the indicator of membership. Write $a_t,b_t,c_t$ for
+prefix counts for three sets $A,B,C$. Each inequality in the left
+column below is required for every $t$. It implies the corresponding
+inequality on the right.
+\begin{align*}
+ a_t\le b_t &\ \Longrightarrow\ x_A\le x_B ,\\
+ 3a_t\le t &\ \Longrightarrow\ x_A=0,\\
+ 2a_t+b_t\le t &\ \Longrightarrow\ x_A+x_B\le1 ,\\
+ a_t+b_t+c_t\le t &\ \Longrightarrow\ x_A+x_B+x_C\le2 .
+\end{align*}
+The first test uses shifting. For the others, treat each label in the
+three sets, including repeated copies, as a deadline. Assign successive
+distinct labels $0,1,\ldots,3r-1$ to the deadlines in increasing
+order. The prefix test says precisely that each assigned label is at
+most its deadline. Consequently, if all three sets were present we
+could shift them to three disjoint members. This is the prefix form of
+the compression test used by Bence-Muk~\cite{bm}.
+
+\paragraph{Coupling the choices.}
+Encode the placement of a singleton within a pair by a fair bit, with
+independent bits across the pairs. For any one row a profile may read
+each bit directly or complemented. This preserves the uniform
+distribution of each profile separately. To check a prefix inequality
+for all outcomes, note that the count at a block boundary is fixed.
+Within a pair only its first prefix is undetermined. Testing the two
+values of this one bit suffices at that prefix. Thus the rows can
+control averages without assuming that members of $\F$ are
+interchangeable within a profile.
+
+\paragraph{Conditional averages.}
+The profile on the left of a row may query successive occupied pairs.
+On an early choice the process stops. On a late choice it continues.
+A query splits the current class in half. At each leaf the right-hand
+profiles are still sampled in full, using fresh fair bits in fixed
+positions. Only the left-hand profile is conditioned. Applying the
+prefix tests at each leaf and averaging with the leaf probabilities
+gives a valid unconditional row.
+
+\sectionpage{The integer certificate}\label{certificate}
+Write $X_{u\mid L}$ for the conditional average on a leaf $L$. In
+each row one of the following bounds is verified at each leaf.
+\[
+ X_{u\mid L}\le X_v,\qquad
+ X_{u\mid L}\le 1-X_v,\qquad
+ X_{u\mid L}\le 2-X_v-X_w,\qquad
+ X_{u\mid L}\le0 .
+\]
+The full means $X_v,X_w$ may depend on the leaf. The second test
+allows either set in the repeated position of the prefix test. A row
+of weight $h$ with $p$ successive queries assigns the weights
+$h/2,h/4,\ldots,h/2^p,h/2^p$ to the leaves for $p>0$. With no
+query it uses a single leaf of weight $h$. All weights at all stages
+are nonnegative integers. The weighted left sides add up to $hX_u$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\node[draw=accent,rounded corners=3pt,inner sep=5pt] (a) at (0,0) {pair $j_1$};
+\node[draw=accent,rounded corners=3pt,inner sep=5pt] (b) at (3.4,0) {pair $j_2$};
+\node[draw=accent,rounded corners=3pt,inner sep=5pt] (c) at (6.8,0) {pair $j_3$};
+\node (d) at (10.4,0) {all late \quad $1/8$};
+\draw[->,color=accent] (a)--node[above,text=blueblack]{late}(b);
+\draw[->,color=accent] (b)--node[above,text=blueblack]{late}(c);
+\draw[->,color=accent] (c)--node[above,text=blueblack]{late}(d);
+\foreach \x/\q/\a in {0/2/a,3.4/4/b,6.8/8/c}{
+  \draw[->,color=accent] (\a)--(\x,-1.05);
+  \node at (\x,-1.38){early \quad $1/\q$};
+}
+\end{tikzpicture}
+
+{\small\color{blueblack}An example with three queried pairs. The four leaf probabilities sum to one.}
+\end{center}
+
+
+\begin{proof}[Proof of Lemma~\ref{finite}]
+In a given case let $a$ be a full profile, $b$ an empty profile
+if specified, and take $R,C\ge0$, with $C=0$ if $b$ is omitted.
+Start with $-R X_a + C X_b=-R$. Add the weighted rows described
+above, with the variables on the left. For the resulting coefficients
+$z_u$ and sum of row constants $y$, we have $\sum z_u X_u\le y-R$.
+For any positive integer scale $d$ this implies
+\begin{equation}
+ d\size\F \le y-R+
+ \sum_{u\ \mathrm{not\ forced\ zero}}\max(0,dW_u-z_u).
+ \label{dualbound}
+\end{equation}
+Indeed, $0\le X_u\le1$. A profile omitted from the sum must pass
+the zero test. In each branch the certificate verifies the profile
+counts, full and empty witnesses, row validity, and that the right
+side of \eqref{dualbound} is strictly below $d(L+1)$.
+Integrality gives $\size\F\le L$. All checks use integer arithmetic.
+\end{proof}
+
+\sectionpage{\texorpdfstring{The layer $3r+1$ for $r\ge10$}{The layer 3r+1 for r at least 10}}\label{spectral}
+We now prove the remaining instances of \eqref{step}. Assume $r\ge10$,
+$n=3r+1$ and $\F$ is shifted and admissible with two outsiders.
+Write
+\[
+ S=[n]\dif\{0,1\},\quad N=\binom{3r-1}r=2\binom{3r-1}{r-1},
+ \quad D=\binom{2r-1}{r-1},\quad \eta=D/N .
+\]
+Suppose for contradiction that $|\F|>U(n,r)-D$. Denote the
+outside family by $\T$, its size by $q$, and put $e=q/N$.
+For $A\in\binom{S}{r-1}$, let $C_i(A)$ indicate the absence of
+$A+i$ from $\F$, for $i=0,1$. Set
+\[
+ R=\tfrac12(C_0+C_1),\qquad W=2\sum_A R(A).
+\]
+Since $W$ counts holes using only one of the marked points, $W<q+D$.
+For $E\in\T$ and disjoint $(r-1)$-sets $A,B\subset S\dif E$,
+the two orders of the marks give $R(A)+R(B)\ge1$. Averaging gives
+\begin{equation}
+ \sum_{A\subset S\dif E} R(A)\ge D/2 .\label{half}
+\end{equation}
+Here and below the index $A$ always has size $r-1$.
+
+\paragraph{First lower bound on $q$.}
+Take the two outsiders $E_0,E_1$ from Section~\ref{induction}.
+The sets $S\dif E_0,S\dif E_1$ have a common part $H$ of
+size $2r-2$ with one extra point on each side.
+Use the bipartite graph whose left side consists of the
+$(r-1)$-sets of $H$, and whose right side consists of $(r-1)$-sets
+using one of the two extra points and $r-2$ points of $H$.
+Join disjoint sets. The degrees are $2(r-1)$ on the left and
+$r$ on the right. Every edge satisfies the preceding two-term
+inequality. Summing and bounding both degrees by $2(r-1)$ gives
+\[
+ W\ge 2\binom{2r-2}{r-1}
+      = D\left(1+\frac1{2r-1}\right), \qquad
+ q\ge\frac{D}{2r-1}.
+\]
+The graph proof uses adjacent outsiders. The formal lemma
+\texttt{two\_special} allows any two distinct outsiders by selecting
+one point of each difference, applying the corresponding bipartite
+count in each complement and adding the bounds.
+
+\paragraph{Overlap.}
+Let $m_A$ be the number of outsiders disjoint from $A$.
+The sum $\sum_A m_A^2$ counts ordered pairs of outsiders with a
+common disjoint base. At distance $j=|E\dif E'|$ their contribution
+is $\binom{2r-1-j}{r-1}$. In units of $D$ this is at most
+$1,5/8,9/32,1/8$ for $j=0,1,2,\ge3$, respectively. Indeed the
+first three nontrivial ratios are $r/(2r-1)$, $r/[2(2r-1)]$ and
+$r(r-2)/[2(2r-1)(2r-3)]$, decreasing thereafter.
+
+\sectionpage{Excluding small outside families}
+For each $E$ the number of possible partners at distance $j$ is
+at most $\binom rj\binom{2r-1}j$. Consequently,
+\[
+ \sum_A m_A^2\le\frac{qD}{32}(4q+K),\qquad
+ K=28+16r(2r-1)+5\binom r2\binom{2r-1}2.
+\]
+We have $K\le5r^4$ by expansion and $(2r-1)K\le11D$.
+For the latter it suffices to check $(2r-1)5r^4\le11D$
+at $r=10$. The left side grows by a factor less than $2$ per step,
+the right by a factor greater than $3$. By \eqref{half} and Cauchy--Schwarz,
+\[
+ \left(\frac{qD}{2}\right)^2\le\left(\sum_A m_A R(A)\right)^2
+ \le\frac{W}{2}\frac{qD}{32}(4q+K),
+ \qquad 16qD\le W(4q+K).
+\]
+If $u=q/D\in[1/(2r-1),2]$, then
+\[
+ 16u>(1+u)\left(4u+\frac{11}{2r-1}\right).
+\]
+The difference is concave and positive at both endpoints since
+$2r-1\ge19$. This contradicts $W<q+D$. Hence $q>2D$.
+
+\paragraph{An estimate using both marked points.}
+Let $\rho=\E R=W/N$, $x=\E[R(1-R)]$ and
+$\alpha=r/[4(2r-1)]$, $\beta=(2-\alpha)/5$.
+For a uniform $r$-set $X$ of $S$ form
+\[
+ Z(X)=\E_{A\subset S\dif X}R(A)+\alpha\,\E_{A\subset X}R(A).
+\]
+All averages are uniform. The mixed bound from~\cite{wis}, applied
+in the lemma \texttt{mixed\_variance}, gives
+\[
+ \E Z=(1+\alpha)\rho,\qquad
+ \operatorname{Var}Z
+ \le (3\alpha)^2\frac{(r-1)(2r-1)}{2r^2}(\rho-x-\rho^2)
+ \le\beta^2(\rho-x-\rho^2).
+\]
+For $X\in\T$ the first average is at least $1/2$ and the second
+is zero by shifting. Apply Cauchy--Schwarz to the covariance of
+$Z$ with $\one_{\T}$ and use $2uv\le u^2+v^2$. This gives
+\begin{equation}
+ 2e\bigl(1/2-(1+\alpha)\rho\bigr)
+ \le\beta(\rho-x-\rho^2+e-e^2).\label{mixed}
+\end{equation}
+We use this with $\rho\le e+\eta$, retaining the additive error.
+
+\paragraph{Derivation of the mixed bound.}
+Call the two averaging operators in $Z$ respectively $K_0$ and $I$.
+On each layer take the span of $h_B(X)=\one_{\{B\subset X\}}$
+for $|B|\le j$ and remove the span for $j-1$ orthogonally to obtain
+degree $j$. For $|B|=j$ the top coefficients of $Ih_B$ and $K_0h_B$
+are $(r-j)/r$ and $(-1)^j(r-1)_j/(2r-1)_j$ by counting and
+inclusion--exclusion. Here $(u)_j$ is a falling factorial.
+The operators and their adjoints preserve the filtration by the same
+counts. Thus their restrictions to degree $j$ map into degree $j$.
+The adjoint $I^*$ averages over one-point extensions, with top
+coefficient $1-j/(2r)$. Hence for $1\le j<r$,
+\[
+ K_0=(-1)^j\frac{(r)_j}{(2r-1)_j}I,\qquad
+ I^* I=(1-j/r)(1-j/(2r))\,\mathrm{Id}.
+\]
+The ratio starts at $-4\alpha,2\alpha$ and its magnitude decreases.
+After adding $\alpha$ the absolute value is at most $3\alpha$.
+Orthogonality gives the variance estimate since the constant term
+disappears on centring.
+
+\sectionpage{Retaining a bound on the two coefficients}
+The key error allowance is
+\[
+  \eta\le\varepsilon:=\frac4{(3r-1)(3r-2)}\le\frac1{200}.
+\]
+The first inequality holds at $r=10$. The ratio of successive values
+of $\eta$ is $4(2r+1)^2/[3(3r+1)(3r+2)]$, at most the ratio of
+successive values of $\varepsilon$ by expansion for $r\ge10$.
+Write $\lambda=1+\alpha-\beta$. Then $1-2\beta=\lambda/3$,
+$\beta/\lambda\le1/2$ and $1/8\le\alpha\le3/20$.
+Suppose $e\le3/20$. Dropping $x$ on the right of \eqref{mixed}
+and replacing $\rho$ on both sides by $e+\eta<1/2$ gives
+\[
+ e(1/3-2(e+\eta))\le\frac{\beta}{\lambda}\eta(1-\eta)
+ \le\tfrac12\eta(1-\eta).
+\]
+But the left side is concave in $e$ and exceeds the rightmost bound at
+both $2\eta$ and $3/20$. Since $q>2D$, this proves $e>3/20$.
+
+Set $z=\rho-18x/25$. Shifting gives $C_0\le C_1$, hence
+$z=(17\E C_0+8\E C_1)/25$. We claim
+\begin{equation}
+ z\ge \frac16-\frac74\eta.\label{z}
+\end{equation}
+If $z<1/6$, then $x\le\rho/2$ implies $\rho<25/96$.
+With $P=36\lambda/25$ we have $Px\le P\rho\le\beta$. Subtract
+the right side of \eqref{mixed} from $2e\beta(1-\rho)-ePx$.
+The result is
+\[
+ x(\beta-P\rho)+(e-\rho)(\beta-Px)+\beta(e-\rho)^2
+ \ \ge -\beta\eta.
+\]
+Using \eqref{mixed} now gives $z\ge 1/6-\beta\eta/(2e\lambda)$,
+which implies \eqref{z}.
+
+\paragraph{Trimming after measuring the omissions.}
+The integer
+$\varepsilon N=2\bigl(N-9\binom{3r-3}{r-2}\bigr)$
+is at least $D$. Remove maximal elements of the shift order until
+exactly $U(n,r)-\varepsilon N$ members remain. This is possible
+since the target size is nonnegative. The new family has a shifted
+indicator $G$ of mean
+\[
+ a=\frac{5r+1-2(2r+1)\varepsilon}{3(3r+1)}.
+\]
+All omissions used in \eqref{z} persist. The outside members
+themselves need not persist. This order of operations fixes the
+density while keeping the information that the original family had
+at least two outsiders.
+
+\sectionpage{Spectral and exchange estimates at the new density}
+In the following computation $X$ is uniform on $\binom{[n]}r$.
+Write $X_i=\one_{\{i\in X\}}$ and set
+\[
+ c_i=\frac{n-1}{n-r}\bigl(\E[G\mid X_i=1]-a\bigr),\quad
+ L=\sum_i c_i X_i,\quad
+ \kappa=\frac{r(n-r)}{n(n-1)},\quad w=\E L^2=\kappa\sum_i c_i^2 .
+\]
+The coefficients sum to zero and are nonincreasing by shifting.
+For $i=0,1$, among sets containing $i$ the fraction omitting the
+other mark is $(n-r)/(n-1)$. Counting omissions only there gives
+$c_i\le 2r(1+\varepsilon)/n-\E C_i$. Consequently \eqref{z} gives
+\begin{equation}
+ \frac{17c_0+8c_1}{25}\le
+ M:=\frac{2r}{n}(1+\varepsilon)-\frac16+\frac74\varepsilon .
+ \label{pairbound}
+\end{equation}
+
+We record the other inequalities of \cite[Sections~2--3]{wis}
+in our notation. The dependence on density is explicit.
+Let $K$ average over $r$-sets disjoint from the argument. Write
+\[
+ \theta=\frac r{2r+1},\quad d=\frac{r-1}{2r},\quad
+ t=d\frac{r-2}{2r-1},\quad T=1-KG/\theta,\quad Y=GT,
+\quad m=\E Y .
+\]
+On the complement of a member the surviving family is intersecting,
+so the Erdős--Ko--Rado bound gives $Y\ge0$. Put
+$c=1-a/\theta$, $v=a(1-a)$. In each positive degree $j$ the
+multiplier from $G$ to $T$ equals
+$(-1)^{j+1}(r-1)_{j-1}/(2r)_{j-1}$, with falling factorials.
+Indeed $K$ on the inclusion function of a $j$-set is the disjointness
+indicator times $(r)_j/(n-r)_j$. Inclusion--exclusion and symmetry
+give the eigenvalue on the orthogonal complement of lower degrees
+in their span through $j$. The first multiplier is one, the others
+lie in $[-d,t]$. Decomposing $m-ac$ over the positive degrees,
+and bounding the squares of the latter multipliers by the chord
+through $-d,t$, gives
+\begin{align*}
+ w_-(m):=\frac{m-ac-tv}{1-t}&\le w\le
+ \frac{m-ac+dv}{1+d}=:w_+(m),\\
+ \E T^2&\le c^2+(t-d)(m-ac)+dtv+(1-dt-t+d)w=:B_2.
+\end{align*}
+Also $\E[GL]=\E[TL]=w$. For every function $Q$ generated by
+inclusion functions of degree at most two,
+$\E[(T+dG)Q]=\E[(c+da+(1+d)L)Q]$, because the degree-two component
+cancels.
+
+\sectionpage{The exchange argument and the cubic bound}
+For completeness we give details of the exchange estimates used here.
+For labels $i<j$, let $A$ be a uniform $(r-1)$-set avoiding them,
+$G_i=G(A+i)$, $G_j=G(A+j)$ and $D_A=G_i-G_j\ge0$. For any
+function $Q$, let $\partial_{ij}Q=\E[Q(A+i)-Q(A+j)]$.
+This equals the difference of the two linear coefficients of $Q$,
+so in particular $\E D_A=c_i-c_j$.
+
+Write $V_A$ for the average of $G$ on $r$-sets of the $2r$ points
+outside $A+i+j$. If $D_A=1$, complementary members there would
+complete a triple, so $V_A\le1/2$. Let $K'$ average on disjoint
+$(r-1)$-sets avoiding both labels. Conditioning on whether the other
+label is chosen gives
+\[
+ T(A+i)=1-K'G_j(A)-\frac{1-\theta}{\theta}V_A,\qquad
+ T(A+i)-T(A+j)=K'D_A .
+\]
+By symmetry the terms involving $K'$ cancel in $\partial_{ij}Y$,
+giving $\partial_{ij}Y=\E[D_A(1-(1-\theta)V_A/\theta)]\ge d\E D_A$.
+Multiply by $c_i-c_j$ and sum over pairs. The identity
+$\sum_{i<j}(c_i-c_j)(b_i-b_j)=n\sum_i c_i b_i$ for centred
+vectors gives $\E[YL]\ge dw$.
+
+Choose a uniform ordered disjoint triple $X,X',X''$. Let $H(X)$ be
+the conditional probability that both other rows miss the family.
+Transposing $i,j$ couples these outcomes at $A+i,A+j$. When the other
+label is unused their difference vanishes. When used in a row with
+base $B$, the difference of the indicators of double absence is
+$D_B(1-G(C))$, where $C$ is the unmarked row. Thus $H$ is monotone
+under shifts. Each of the two possible rows contains the other label
+with probability $\theta$. Conditional on $B$ alone, $C$ is uniform
+outside $B+i+j$, by symmetry. Thus
+$\partial_{ij}H=2\theta\E[D_B(1-V_B)]\ge\theta(c_i-c_j)$.
+
+For functions monotone in this direction the covariance on any
+uniform layer is nonnegative. Condition on the presence of the least
+point and induct on the ground set. Both conditional means increase
+when that point is included, by replacing a uniform element with it.
+The two conditional covariances and the covariance of the conditional
+means are therefore nonnegative. Summing the exchange inequality with
+$i=0$ shows that the first coefficient of $H$ is at least $\theta c_0$,
+where $c_0\ge0$. The conditional-means contribution alone gives
+$\operatorname{Cov}(G,H)\ge n\theta\kappa c_0^2/(n-1)$.
+
+\sectionpage{The square estimate}
+Write $J=\E[G(X)G(X')]=\theta(a-m)$. The triple cannot have
+three successes. Thus $\E H=1-2a+J$, $\E[GH]=a-2J$ and
+$1-3a+3J\ge0$. Combining with the covariance bound,
+\begin{align*}
+ m_-:=\frac{2\theta a-a^2(2-\theta)}{\theta(2+a)}
+ &\le m\le a+\frac{1-3a}{3\theta}=:m_+,\\
+ \kappa c_0^2&\le B_1(m):=\frac{n-1}{n\theta}
+ \left(2a^2-(2+a)J\right).
+\end{align*}
+We check $25B_1<17w_-$ at the two endpoints below. By affinity
+$\kappa c_0^2\le17w/25$. Now \eqref{pairbound} gives
+\[
+ \kappa\sum_i c_i^3\le c_1 w+(c_0-c_1)\kappa c_0^2\le Mw .
+\]
+For $p_j=(r)_j/(n)_j$ set
+\[
+ H_3=\frac{p_1-3p_2+2p_3}{\kappa},\quad
+ H_4=\frac{p_1-7p_2+12p_3-6p_4}{\kappa},\quad
+ H_{22}=\frac{3(p_2-2p_3+p_4)}{\kappa^2}.
+\]
+Expanding by the number of distinct indices and using $\sum c_i=0$
+gives $\E L^3=H_3\kappa\sum c_i^3$ and
+$\E L^4=H_{22}w^2+H_4\kappa\sum c_i^4$.
+
+We specialize the square identity in \cite[Section~5]{wis}.
+The variables in the next table are new scalar parameters, in
+thousandths. For the new density the $u$ entries change from
+$466,370$ to $471,375$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Rank & $x$ & $b$ & $j$ & $\ell$ & $\tau$ & $u$ & $C$\\\midrule
+$10$--$19$ &276&61&342&31&2476&471&$-261$\\
+$\ge20$ &229&68&343&$-8$&2301&375&$-253$\\\bottomrule
+\end{tabular}
+\end{center}
+For $Z=3L$, define
+\begin{align*}
+ q&=-2x/(1+x^2),&\sigma&=(1-x^2)/(1+x^2),&D_*&=j^2/(2b)-d,\\
+ P&=bZ^2+\ell Z+u,&P'&=jZ+h,&R_*&=(1-q)(\ell+2b\tau)+\sigma j,
+\end{align*}
+where $h=(C-(1-q)(u-b\tau^2)-qD_*)/\sigma$. Using $q^2+\sigma^2=1$
+and $G^2=G$ we get the pointwise identity
+\begin{align*}
+ &(T+P)^2+G\bigl(D_*^2+(P')^2-2D_*P\bigr)-2Y(C+R_*Z)\\
+ &\quad=(1-G)(T+P)^2+G\bigl((P-D_*+qT)^2+(P'-\sigma T)^2\bigr)\\
+ &\qquad\quad+2(1-q)bY(Z-\tau)^2\ \ge0 .
+\end{align*}
+
+\sectionpage{Exact signs and completion of the bound}
+Take expectations, using $\E[YL]\ge dw$, $R_*>0$ and the estimates
+on $\E T^2$, $\E[GL]$ and $\E[TL]$. Since $j^2-2bD_*=2bd$,
+the mixed quadratic term is $2b\E[(T+dG)Z^2]$. Here $Z^2$ has
+degree at most two and we can make the replacement proved above.
+The terms involving third and fourth powers of the coefficients are
+\[
+ \kappa\sum_i c_i^2(P_3 c_i+P_4 c_i^2),\qquad
+ P_3=18b(1+d+3\ell)H_3,\quad P_4=81b^2H_4 .
+\]
+The tangent at $M$ bounds this concave quadratic from above. Its
+slope is positive, so by the cubic estimate the sum is at most
+$(P_3M+P_4M^2)w$. Putting everything together yields
+\begin{align*}
+ 0\le F(m,w)={}&B_2+2uc+u^2+a(D_*^2+h^2-2D_*u)-2Cm-6R_*dw\\
+ &+9\ell^2w+6(1-D_*)\ell w+6jhw+18b(c+da+u)w\\
+ &+81b^2H_{22}w^2+(P_3M+P_4M^2)w .
+\end{align*}
+The right side is convex in $w$. At either endpoint $w=w_\pm(m)$
+it is convex in $m$. Thus four strict upper bounds suffice.
+
+\paragraph{Exact check.}
+For each of $r=10,\ldots,19$ and for the substitution $r=20+z$,
+use the appropriate row above. The following thirteen expressions
+are positive, taking both choices $s=m_-,m_+$ and both signs
+independently in the last expression.
+\[
+\begin{gathered}
+ -H_4,\quad H_{22},\quad b,\quad 1-q,\quad \sigma,\quad
+ R_*,\quad P_3+2P_4M,\\
+ 17w_-(s)-25B_1(s),\qquad -F(s,w_\pm(s)).
+\end{gathered}
+\]
+For finite $r$ the expressions use only rational arithmetic.
+For $r=20+z$ clear positive denominators and check that all polynomial
+coefficients are nonnegative, with a positive constant term.
+The files \texttt{EMC/CertificateDefs.lean} through
+\texttt{EMC/Certificate.lean} implement the formulas and proofs.
+This yields $F(m,w)<0$, a contradiction. It completes the proof of
+\eqref{step} at $3r+1$ for every $r\ge10$. Together with
+Lemmas~\ref{finite} and~\ref{all}, and the one-outsider bound, this
+proves the formula for $g$.
+
+\sectionpage{Reversing a shift at equality}\label{reverse}
+Let $r\ge4$ and $n\ge a_r$. Suppose moving $y$ to $x$ gives a family of type $\HH$ with data
+$b,c,E$. Let $k=r-1$ and
+$T=[n]\dif (\{b,c\}\cup E)$, so $\size T\ge2k+1$.
+A \emph{variable} is a $k$-set $A$ avoiding $x,y$ such that
+$A+x\in\HH$ and $A+y\notin\HH$. Only these pairs may have changed.
+Each variable has one of two orientations, according as its original
+extension used $x$ or $y$.
+
+Join two disjoint variables $A,B$ when some member of $\HH$ avoids
+$A\cup B\cup\{x,y\}$. This member is unchanged, so opposite orientations
+on the edge would produce a disjoint triple. We prove that all variables
+have the same orientation. The original family then equals $\HH$ or its
+image under the transposition of $x$ and $y$. If there are no variables,
+the family is unchanged.
+
+Moving a point to an earlier type in the order $\{b\},\{c\},E,T$
+preserves membership. For the special member $E$, replacing one point
+by $c$ leaves at least one point of $E$. Membership is invariant under
+permutations within each type. Thus the existence of variables requires
+that $x$ have strictly earlier type than $y$. Put $T'=T\dif \{y\}$.
+
+\paragraph{The full centre moves, $x=b$.}
+Every $k$-subset of $T'$ is a variable, and $\size{T'}\ge2k$.
+Each variable $A$ has a disjoint such set $B$. We show that
+\emph{any} such disjoint pair is adjacent. If $c\in A+y$, then
+$A+y$ avoids $E$, since it is absent from the model. We can use
+$E$ as the unchanged member. Otherwise $c$ is unused and some point
+of $E$ is outside $A+y$, since $A+y\ne E$. Use this point and $c$.
+There are $n-2r\ge r+1$ available points, enough to extend them to a
+member of $\HH$.
+
+It is enough to connect two $k$-sets of $T'$ differing by one element,
+since successive exchanges connect that layer. If $\size{T'}\ge2k+1$,
+they have a common disjoint $k$-set there. When $\size{T'}=2k$ we have
+$y\in T$. The remaining $k-1$ points of $T'$ together with a point of
+$E$ form a variable. It is disjoint from both sets and the preceding
+adjacency argument applies with this variable in the role of $A$.
+Thus all orientations agree.
+
+\sectionpage{The remaining types}
+\paragraph{The second centre moves, $x=c$.}
+Variables avoid $b$, meet $E$, and do not complete $E$ on adjoining
+$y$. Any disjoint pair is adjacent, by taking a witness through $b$.
+For any variable $A$ there is some $z\in E\dif (A+y)$.
+This $z$ with $k-1$ points in $T'\dif  A$ gives a disjoint variable.
+There are enough points since $\size{T'}\ge2k$.
+
+Consider the variables of the form $\{z\}\cup Q$ with
+$z\in E\dif \{y\}$, $Q\subseteq T'$, $\size Q=k-1$.
+Any two whose tail sets $Q$ are equal or differ by one
+element have a common disjoint variable of the same form.
+Indeed, one may choose the new point of $E$ avoiding the two
+previous choices and $y$, since $r\ge4$. At most $k$ tail points
+have been used, so $k-1$ further ones are available. Exchanging
+one tail point at a time and then changing $z$ proves connectivity.
+
+\paragraph{A point of $E$ moves, $x\in E$.}
+Here $y\in T$. The variables are $E\dif \{x\}$ and all
+sets consisting of $c$ and $k-1$ points in $T'$. Indeed, unless
+$A+x=E$, the change in membership requires $c\in A$ with $A$
+avoiding $E$. The first variable is disjoint from each of the others
+and each pair so obtained has a witness through $b$.
+
+This proves invariance of the type under an inverse shift. The
+construction in Lemma~\ref{compression} preserves the original
+cardinality at equality. Relabellings also preserve the type, which
+finishes the classification in Theorem~\ref{main}.
+\hfill$\square$
+
+\paragraph{Counting labelled maximizers.}
+In this range precisely $n(n-1)\binom{n-2}r$ labelled families
+attain $g(n,r)$. Indeed, $b$ is the only point through which every
+$r$-set belongs to $\HH$. After deleting $b$, the pairs through which
+every remaining $r$-set is present are exactly $\{c,x\}$ for $x\in E$.
+To see both tests, any failing singleton or pair can be completed using
+only fresh points outside $\{b,c\}\cup E$. There are at least $r-1$
+such points even after excluding the tested points. Thus those pairs
+recover $c$ as their common point and $E$ as their other endpoints.
+Choosing $b,c,E$ in that order gives $294{,}188{,}400$ at $(25,8)$
+and $2{,}362{,}159{,}800$ at $(28,9)$.
+
+\sectionpage{Scope, attribution and verification}
+\paragraph{Relation to other work.}
+The proposed extremal examples come from Frankl and Kupavskii
+\cite{fk,fk2}. Their problem asks for an upper bound under the condition
+$\tau>\nu$. Here $\nu=2$. This extra restriction changes the optimum
+from that in the ordinary Erdős matching problem. The latter is
+Erdős Problem \#1020 with the number of forbidden disjoint sets varying.
+
+We use the shifting and link strategy of Bence-Muk~\cite{bm,bm2}
+and draw on the computational work of Hughes~\cite{hu}.
+Svyable's rank-eight calculation and subsequent work examine the
+ordinary maximum and particular configurations of outsiders
+\cite{sv}. The certificates in Section~\ref{tables} pay for the entire
+outside family. They do not impose an upper cutoff on its size.
+
+For the ordinary maximum at matching number two, wispiANt~\cite{wis}
+gives a Lean development in all ranks. Our large-rank proof adapts
+that development, including the complementary square method of
+Iarovikova et al.~\cite{iar}. The changes include the lower bound on
+the outside count from two outsiders, the mixed estimate with additive
+loss, trimming to an exact integer deficit, and new sign certificates
+at that density. The accompanying source records the upstream revision
+and the modified files.
+
+\paragraph{Reading the formal statements.}
+The top-level file is \texttt{formal/MainFK.lean}, in the namespace
+\texttt{Three.FK}. We use matching and extremal-number definitions
+extracted from Formal Conjectures~\cite{fc}. The file
+\texttt{review/CheckConjecture.lean} compares the optimum with the
+maximum over Hilton--Milner and \emph{all} $A_i$, $2\le i\le r$,
+in Conjecture~3 of~\cite{fk}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Content\\
+\midrule
+\texttt{conjecture\_three\_s\_two} & Upper bound under $\nu\le2,\ \tau>2$\\
+\texttt{maximum\_restricted} & Piecewise optimum with $\nu\le2$\\
+\texttt{maximum\_exact} & Piecewise optimum with $\nu=2$\\
+\texttt{boundary} & Equality when $n=3r$\\
+\texttt{extremizers}, \texttt{labelled} & Classification and count, $r\ge4$, $n\ge a_r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean 4.33.1 has checked the proofs locally. All 13 top-level declarations use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The independent integer checker in \texttt{check.py} expresses the
+inequalities in terms of inside omissions and outside members. The
+Lean proofs use profile membership throughout. The generator expands
+the tables into proof terms for each branch of Lemma~\ref{finite}.
+
+\paragraph{Use of AI.}
+The author directed this investigation using OpenAI Codex. The system
+contributed to the proofs, the search for certificates, software,
+Lean formalization and writing. The author takes responsibility for
+the manuscript.
+
+\newpage
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\bibitem{bm} D.-A. Bence-Muk. \emph{The Erdős Matching Conjecture for families with no three pairwise disjoint edges: the cases $r=4,5$ and $6$}. \href{https://arxiv.org/abs/2612.17085v1}{arXiv:2612.17085v1}, 10 December 2026.
+\bibitem{bm2} D.-A. Bence-Muk. \emph{The Erdős Matching Conjecture for families with no three pairwise disjoint sets: all $n$ for sufficiently large $r$}. \href{https://arxiv.org/abs/2612.18564v1}{arXiv:2612.18564v1}.
+\bibitem{ekr} P. Erdős, C. Ko and R. Rado. Intersection theorems for systems of finite sets. \emph{Q. J. Math.} \textbf{12} (1961), 313--320.
+\bibitem{fk2} P. Frankl and A. Kupavskii. \emph{Two problems on matchings in set families in the footsteps of Erdős and Kleitman}. \href{https://arxiv.org/abs/1607.06126}{arXiv:1607.06126}, Conjecture~2.
+\bibitem{hu} T. B. Hughes. \href{https://mathdiscoveries.org/results/erdos-matching-conjecture-s2}{\emph{Erdős Matching Conjecture, $s=2$ (Erdős \#1020)}}. Math Discoveries, edition 6, 13 December 2026.
+\bibitem{fk} P. Frankl and A. Kupavskii. \emph{Families with no $s$ pairwise disjoint sets}. \href{https://arxiv.org/abs/1607.06122}{arXiv:1607.06122}, Section~2.3.
+
+\bibitem{sv} Svyable. \emph{Erdős matching certificates}.
+\href{https://github.com/Svyable/500/pull/47}{Ordinary eight-set bound, PR~47}.
+Related files on outside members,
+\href{https://github.com/Svyable/500/pull/74}{PR~74},
+\href{https://github.com/Svyable/500/pull/102}{PR~102} and
+\href{https://github.com/Svyable/500/pull/116}{PR~116}.
+Formal verification work,
+\href{https://github.com/Svyable/500/pull/174}{PR~174} and
+\href{https://github.com/Svyable/500/pull/176}{PR~176}.
+\bibitem{wis} wispiANt.
+\href{https://github.com/wispiANt/lean-proofs/tree/028de0c3269198abdcb8d6b70db9da5092fbee82/erdos-matching-three}{\emph{Three disjoint sets and the two extremal families}}.
+Lean development, commit \texttt{028de0c}, 16 December 2026.
+\bibitem{iar} E. Iarovikova, M. Koshelev, A. Kupavskii, F. Noskov,
+Y. Shubin, G. Sokolov, N. Terekhov and A. Tian.
+\emph{The Erdős matching conjecture for large $n$}.
+\href{https://arxiv.org/abs/2612.23446v1}{arXiv:2612.23446v1}.
+\bibitem{wen} J. Wen and B. Lv. \emph{The Erdős matching theorem for large $s$}.
+\href{https://arxiv.org/abs/2612.23585v1}{arXiv:2612.23585v1}.
+\bibitem{fc} Google DeepMind. \emph{Formal Conjectures}.
+\href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53}{Commit \texttt{9097e2f}}.
+Definitions for hypergraph matching and Erdős Problem \#1020.
+\end{thebibliography}
+\endgroup
+
+\vfill
+{\small\textcolor{accent}{Source and verification materials}\quad\repo}
+\end{document}

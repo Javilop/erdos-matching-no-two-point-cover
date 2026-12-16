@@ -1,0 +1,46 @@
+Lean Pool
+=========
+
+Copyright the Lean Pool contributors and the respective project authors.
+
+Lean Pool is licensed under the Apache License, Version 2.0. See the LICENSE
+file for the full license text.
+
+Lean Pool is an aggregation of third-party Lean 4 formalizations. Each project
+under LeanPool/ is the work of its original authors, who retain copyright as
+recorded in the per-file headers and in the project registry. This NOTICE file
+records, for every pooled project, the upstream repository it was imported from
+and the license under which it was originally published.
+
+--------------------------------------------------------------------------------
+Projects originally licensed under the MIT License
+--------------------------------------------------------------------------------
+
+These projects were imported from repositories licensed under the MIT License.
+The MIT License grants the right to sublicense, so these projects are
+redistributed here under the Apache License, Version 2.0. As the MIT License
+requires, the original copyright notices are preserved below, together with the
+MIT permission notice that follows them.
+
+  LeanPool/ErdosMatchingThree        https://github.com/bence-muk/emc-three-disjoint
+
+  MIT License -- the following permission notice applies to every project
+  listed in this section:
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
